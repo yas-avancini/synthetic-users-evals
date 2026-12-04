@@ -16,7 +16,7 @@ from typing import Callable
 
 _ATIVAS: dict[str, "Pagina"] = {}
 _FORM = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<title>Chave do RAG · synthetic-users-confidence</title>
+<title>Chave do RAG · synthetic-users-evals</title>
 <style>body{{font:16px system-ui;max-width:32rem;margin:4rem auto;padding:0 1rem}}
 input{{width:100%;padding:.5rem;font:inherit}}button{{margin-top:1rem;padding:.5rem 1rem;font:inherit}}</style>
 </head><body><h1>Chave do RAG</h1>

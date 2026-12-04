@@ -7,7 +7,7 @@ _spec = importlib.util.spec_from_file_location(
 exp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(exp)
 
-from synthetic_users_confidence import confiabilidade  # noqa: E402
+from synthetic_users_evals import confiabilidade  # noqa: E402
 
 
 def test_nivel_baixa_por_media_distante():

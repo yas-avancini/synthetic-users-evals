@@ -2,7 +2,7 @@ import csv
 
 import pytest
 
-from synthetic_users_confidence import tools
+from synthetic_users_evals import tools
 
 LABELS = ["Highly distrust", "Somewhat distrust", "Neither trust nor distrust", "Somewhat trust", "Highly trust"]
 
@@ -93,7 +93,7 @@ def test_insight_em_linguagem_simples(dataset):
 
 
 def test_resumo_markdown_tem_tabela_com_insight(dataset):
-    from synthetic_users_confidence import render
+    from synthetic_users_evals import render
 
     tools.importar_dados(dataset)
     md = render.validar_usuario(tools.validar_usuario("AIAcc", {"Age": "25-34"}, [2, 3, 4] * 20))

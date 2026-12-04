@@ -21,7 +21,8 @@ from typing import Any, Protocol
 
 import numpy as np
 
-SERVICO = "synthetic-users-confidence"
+SERVICO = "synthetic-users-evals"
+SERVICO_ANTIGO = "synthetic-users-confidence"  # nome até 2026-12-04: chaves e configuração antigas continuam valendo
 TOP_K = 10
 TIMEOUT_S = 10.0
 PERCENTIL = 95
@@ -104,7 +105,11 @@ class Adaptador(Protocol):
 # ---------- configuração ----------
 
 def caminho_padrao() -> Path:
-    return Path(os.environ.get("SUC_CONEXAO", "~/.config/synthetic-users-confidence/conexao.json")).expanduser()
+    if os.environ.get("SUC_CONEXAO"):
+        return Path(os.environ["SUC_CONEXAO"]).expanduser()
+    novo = Path("~/.config/synthetic-users-evals/conexao.json").expanduser()
+    antigo = Path(f"~/.config/{SERVICO_ANTIGO}/conexao.json").expanduser()
+    return antigo if antigo.exists() and not novo.exists() else novo
 
 
 def _procura_segredo(obj: Any, onde: str = "") -> None:
@@ -200,11 +205,12 @@ def credencial(cfg: dict) -> str | None:
     if os.environ.get(var):
         return os.environ[var]
     try:
-        import keyring  # opcional: pip install "synthetic-users-confidence[cofre]"
+        import keyring  # opcional: pip install "synthetic-users-evals[cofre]"
 
-        valor = keyring.get_password(SERVICO, var)
-        if valor:
-            return valor
+        for servico in (SERVICO, SERVICO_ANTIGO):
+            valor = keyring.get_password(servico, var)
+            if valor:
+                return valor
     except Exception:  # sem keyring ou sem cofre disponível
         pass
     return _MEMORIA.get(var)

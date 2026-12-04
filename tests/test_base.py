@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from synthetic_users_confidence import base, pagina_credencial, render, tools
+from synthetic_users_evals import base, pagina_credencial, render, tools
 
 TOKEN = "segredo-123-nao-vazar"
 
@@ -259,7 +259,7 @@ def test_credencial_sem_keyring_fica_na_memoria(monkeypatch):
 def _chamar(nome, args, callback=None):
     from mcp.client.client import Client
 
-    from synthetic_users_confidence.server import mcp
+    from synthetic_users_evals.server import mcp
 
     async def go():
         async with Client(mcp, elicitation_callback=callback) as c:
@@ -333,3 +333,18 @@ def test_servidor_pede_a_chave_por_url_local(rag):
     urllib.request.urlopen(url, data=urllib.parse.urlencode({"chave": TOKEN}).encode())
     out = _json(_chamar("conectar_base", {"url": rag.url}, aceita))
     assert out["status"] == "ok" and TOKEN not in json.dumps(out)
+
+
+def test_configuracao_do_nome_antigo_continua_valendo(tmp_path, monkeypatch):
+    """O MCP se chamava synthetic-users-confidence: quem já conectou a base não perde a configuração."""
+    monkeypatch.delenv("SUC_CONEXAO", raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    assert base.caminho_padrao() == tmp_path / ".config/synthetic-users-evals/conexao.json"
+    antigo = tmp_path / ".config/synthetic-users-confidence/conexao.json"
+    antigo.parent.mkdir(parents=True)
+    antigo.write_text("{}", encoding="utf-8")
+    assert base.caminho_padrao() == antigo
+    novo = tmp_path / ".config/synthetic-users-evals/conexao.json"
+    novo.parent.mkdir(parents=True)
+    novo.write_text("{}", encoding="utf-8")
+    assert base.caminho_padrao() == novo

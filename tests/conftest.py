@@ -2,7 +2,7 @@
 
 import pytest
 
-from synthetic_users_confidence import base, scales, tools
+from synthetic_users_evals import base, scales, tools
 
 
 @pytest.fixture(autouse=True)

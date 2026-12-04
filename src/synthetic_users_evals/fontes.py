@@ -135,7 +135,7 @@ def _excel(p: Path, aba: str | None) -> Tabela:
     try:
         import openpyxl
     except ImportError:
-        raise ErroFonte('para ler Excel, instale o extra: pip install "synthetic-users-confidence[excel]"') from None
+        raise ErroFonte('para ler Excel, instale o extra: pip install "synthetic-users-evals[excel]"') from None
     wb = openpyxl.load_workbook(p, read_only=True, data_only=True)
     try:
         if aba is not None and aba not in wb.sheetnames:
@@ -156,7 +156,7 @@ def _parquet(p: Path) -> Tabela:
     try:
         import pyarrow.parquet as pq
     except ImportError:
-        raise ErroFonte('para ler Parquet, instale o extra: pip install "synthetic-users-confidence[parquet]"') from None
+        raise ErroFonte('para ler Parquet, instale o extra: pip install "synthetic-users-evals[parquet]"') from None
     t = pq.read_table(p)
     cols = t.column_names
     dados = t.to_pydict()
@@ -210,7 +210,7 @@ def _sql(url: str, consulta: str | None) -> Tabela:
     try:
         import sqlalchemy as sa
     except ImportError:
-        raise ErroFonte('para ler de um banco, instale o extra: pip install "synthetic-users-confidence[sql]" '
+        raise ErroFonte('para ler de um banco, instale o extra: pip install "synthetic-users-evals[sql]" '
                         "e o driver do seu banco (psycopg, pymysql, sqlalchemy-bigquery...)") from None
     try:
         engine = sa.create_engine(url)

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from synthetic_users_confidence import render, tools
+from synthetic_users_evals import render, tools
 
 EXEMPLO = Path(__file__).parent.parent / "exemplo"
 

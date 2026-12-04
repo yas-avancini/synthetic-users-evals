@@ -11,7 +11,7 @@ from pydantic import Field, create_model
 
 from . import base, pagina_credencial, render, tools
 
-mcp = MCPServer("synthetic-users-confidence")
+mcp = MCPServer("synthetic-users-evals")
 
 
 @mcp.tool()

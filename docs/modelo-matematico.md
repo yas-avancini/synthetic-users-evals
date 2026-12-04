@@ -8,7 +8,7 @@ Notação: $s$ é o usuário sintético, $h$ são os humanos do holdout no segme
 
 ## 1. Dados e holdout
 
-Código: `src/synthetic_users_confidence/data.py`.
+Código: `src/synthetic_users_evals/data.py`.
 
 - Cada resposta vira um inteiro de 1 a 5 pela escala do dicionário. Opções fora da escala (como "Não sei") são descartadas e contadas em `cobertura`.
 - **Holdout estratificado por respondente.** Para cada estrato $g$, com $n_g$ respondentes, sorteia-se sem reposição
