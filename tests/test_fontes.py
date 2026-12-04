@@ -6,7 +6,7 @@ import sqlite3
 
 import pytest
 
-from synthetic_users_confidence import fontes, tools
+from synthetic_users_evals import fontes, tools
 
 OPCOES = ["Discordo totalmente", "Discordo", "Neutro", "Concordo", "Concordo totalmente"]
 COLUNAS = ["respondente", "cargo", "canais", "confia_ia", "nota"]

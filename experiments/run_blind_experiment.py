@@ -138,8 +138,8 @@ def holm(pvals: list[float]) -> list[float]:
 def analyze(cfg: dict, out: Path, csv_path: str) -> None:
     import numpy as np
 
-    from synthetic_users_confidence import confiabilidade, metrics, render, tools
-    from synthetic_users_confidence.scales import PERGUNTA, ROTULO, SCALES
+    from synthetic_users_evals import confiabilidade, metrics, render, tools
+    from synthetic_users_evals.scales import PERGUNTA, ROTULO, SCALES
 
     h = hash_config(cfg)
     por_celula: dict[tuple, list[int]] = {}

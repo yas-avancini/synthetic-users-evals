@@ -100,7 +100,7 @@ def _instrucao_credencial(cfg: dict) -> str:
     var = cfg["autenticacao"]["variavel"]
     return (
         f"defina a variável de ambiente {var} ao instalar o servidor "
-        f"(claude mcp add synthetic-users-confidence -e {var}=SUA_CHAVE -- ...) ou rode conectar_base num cliente "
+        f"(claude mcp add synthetic-users-evals -e {var}=SUA_CHAVE -- ...) ou rode conectar_base num cliente "
         "que aceite elicitation por URL; nunca passe a chave como argumento"
     )
 

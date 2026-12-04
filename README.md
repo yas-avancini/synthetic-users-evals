@@ -1,4 +1,6 @@
-# synthetic-users-confidence
+# synthetic-users-evals
+
+> Antes chamado **synthetic-users-confidence**. A configuração e as chaves guardadas com o nome antigo continuam valendo.
 
 Servidor MCP que mede quão fiéis são usuários sintéticos a pessoas reais. O desenho completo está no [PRD](docs/specs/2026-11-26-synthetic-users-confidence-prd.md). As contas que o servidor faz estão no [modelo matemático](docs/modelo-matematico.md).
 
@@ -24,13 +26,13 @@ Perguntas suportadas: as do dicionário importado. Sem dicionário, valem `AIAcc
 uv venv && uv pip install -e ".[dev]"
 .venv/bin/python -m pytest
 ./scripts/download_stackoverflow_2025.sh data/stackoverflow-2025
-npx @modelcontextprotocol/inspector .venv/bin/synthetic-users-confidence
+npx @modelcontextprotocol/inspector .venv/bin/synthetic-users-evals
 ```
 
 Instalar no Claude Code:
 
 ```bash
-claude mcp add synthetic-users-confidence -- "$(pwd)/.venv/bin/synthetic-users-confidence"
+claude mcp add synthetic-users-evals -- "$(pwd)/.venv/bin/synthetic-users-evals"
 ```
 
 ## Experimente com o exemplo
@@ -62,7 +64,7 @@ A importação também mostra a `cobertura`: 22 pessoas responderam "Não sei", 
 Para bancos, a URL no formato do SQLAlchemy (`postgresql+psycopg://usuario:senha@host/banco`) fica na variável de ambiente, nunca no argumento: os argumentos passam pelo LLM, e uma URL com senha é recusada. A `consulta` precisa ser um único `SELECT` (ou `WITH`). A leitura roda numa transação que sempre é desfeita, o SQLite abre em modo só leitura e, no Postgres, a transação é marcada `READ ONLY`. Mesmo assim, prefira um usuário do banco só com permissão de leitura.
 
 ```bash
-claude mcp add synthetic-users-confidence -e SUC_DADOS_URL='postgresql+psycopg://leitura:SENHA@host/pesquisas' -- "$(pwd)/.venv/bin/synthetic-users-confidence"
+claude mcp add synthetic-users-evals -e SUC_DADOS_URL='postgresql+psycopg://leitura:SENHA@host/pesquisas' -- "$(pwd)/.venv/bin/synthetic-users-evals"
 ```
 
 Qualquer que seja a fonte, os dados precisam ter **uma linha por respondente** e uma coluna por pergunta. Um dicionário (objeto ou arquivo `.json`) diz quais colunas são perguntas e a ordem das opções:
@@ -95,13 +97,13 @@ O servidor não indexa documentos: chama o RAG que a equipe já tem, por HTTP, e
 
 1. Instale com a chave numa variável de ambiente (ela nunca vai como argumento de ferramenta):
    ```bash
-   claude mcp add synthetic-users-confidence -e SUC_RAG_TOKEN=SUA_CHAVE -- "$(pwd)/.venv/bin/synthetic-users-confidence"
+   claude mcp add synthetic-users-evals -e SUC_RAG_TOKEN=SUA_CHAVE -- "$(pwd)/.venv/bin/synthetic-users-evals"
    ```
    Sem a variável, num cliente que aceite elicitation por URL, `conectar_base` abre uma página local de uso único para colar a chave (com `pip install -e ".[cofre]"`, ela fica no cofre do sistema).
 2. Peça ao agente: "conecte a base em `https://.../search`". `conectar_base` faz uma busca de teste, lê só os **nomes** dos campos da resposta e pergunta, por formulário, onde estão o texto, o score, o estudo e a data, e quais estudos são do holdout. Sem formulário, devolve `campos_detectados` e `sugestao` para o agente perguntar no chat e chamar de novo com `campos`.
 3. O corte de relevância é calibrado nesta base com 30 consultas placebo (temas que nenhuma pesquisa de produto trata): conta como relevante o trecho mais perto que o percentil 95 delas.
 
-A configuração fica em `~/.config/synthetic-users-confidence/conexao.json` (ou em `SUC_CONEXAO`), sem segredos, e o hash dela sai em todo sinal. Por padrão, a saída traz só id, estudo, data e score dos trechos; `incluir_texto=true` traz o texto. Estudos marcados como holdout não entram na contagem, e a saída avisa se aparecerem.
+A configuração fica em `~/.config/synthetic-users-evals/conexao.json` (ou em `SUC_CONEXAO`), sem segredos, e o hash dela sai em todo sinal. Por padrão, a saída traz só id, estudo, data e score dos trechos; `incluir_texto=true` traz o texto. Estudos marcados como holdout não entram na contagem, e a saída avisa se aparecerem.
 
 ## Formato da saída
 

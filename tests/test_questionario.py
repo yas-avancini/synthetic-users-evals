@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from synthetic_users_confidence import render, tools
+from synthetic_users_evals import render, tools
 
 OPCOES = ["Discordo totalmente", "Discordo", "Neutro", "Concordo", "Concordo totalmente"]
 ESCALA = {o: i + 1 for i, o in enumerate(OPCOES)}
